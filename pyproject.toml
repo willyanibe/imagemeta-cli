@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imagemeta-cli"
+version = "0.1.0"
+description = "Image Metadata Extractor with batch support (EXIF/XMP/IPTC) and JSON/CSV output"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {file = "LICENSE"}
+authors = [{name = "Wilson Anibe"}]
+keywords = ["image", "metadata", "exif", "xmp", "iptc", "cli"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Utilities"
+]
+dependencies = [
+  "Pillow>=10.0.0",
+  "exifread>=3.0.0"
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.urls]
+Homepage = "https://github.com/yourname/imagemeta-cli"
+Issues = "https://github.com/yourname/imagemeta-cli/issues"
+
+[project.scripts]
+imagemeta = "imagemeta.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
